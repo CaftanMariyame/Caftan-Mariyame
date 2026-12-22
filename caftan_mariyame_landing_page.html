@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080706">
+  <meta name="description" content="Caftan Mariyame — L'élégance marocaine, entre tradition et raffinement.">
+  <title>Caftan Mariyame | Élégance Royale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:#080706; --panel:rgba(13,12,10,.78); --gold:#c9a45e;
+      --gold-light:#f0d79b; --ivory:#f7f0e4; --muted:#c2b49a;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      min-height:100vh; color:var(--ivory); font-family:Montserrat,sans-serif;
+      background:#080706; overflow-x:hidden;
+    }
+    .background{
+      position:fixed;inset:0;z-index:-3;
+      background:
+        linear-gradient(115deg,rgba(5,5,4,.88),rgba(8,7,6,.56) 48%,rgba(5,5,4,.84)),
+        url("https://i.etsystatic.com/59873991/r/il/ffcfc2/7538503974/il_1080xN.7538503974_iq4z.jpg")
+        center 38%/cover no-repeat;
+      transform:scale(1.03);
+      animation:slowZoom 24s ease-in-out infinite alternate;
+    }
+    .background:after{
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(ellipse at center,transparent 12%,rgba(0,0,0,.42) 100%);
+    }
+    .ornament{position:fixed;z-index:-1;pointer-events:none;border:1px solid rgba(201,164,94,.18);transform:rotate(45deg)}
+    .ornament.a{width:300px;height:300px;top:-190px;left:-170px}
+    .ornament.b{width:360px;height:360px;right:-230px;bottom:-230px}
+    main{min-height:100vh;display:grid;place-items:center;padding:42px 18px}
+    .panel{
+      width:min(100%,520px);padding:42px 38px 30px;text-align:center;position:relative;
+      background:linear-gradient(145deg,rgba(20,18,14,.84),rgba(7,7,6,.76));
+      border:1px solid rgba(201,164,94,.56);
+      box-shadow:0 24px 90px rgba(0,0,0,.5),inset 0 0 35px rgba(201,164,94,.035);
+      backdrop-filter:blur(12px);animation:rise 1s ease both;
+    }
+    .panel:before,.panel:after{content:"✦";position:absolute;color:var(--gold);font-size:13px}
+    .panel:before{top:13px;left:15px}.panel:after{right:15px;bottom:13px}
+    .monogram{
+      width:106px;height:106px;margin:0 auto 22px;border:1px solid var(--gold);
+      border-radius:50%;display:grid;place-items:center;position:relative;
+      box-shadow:0 0 0 6px rgba(201,164,94,.07),0 0 35px rgba(201,164,94,.13);
+    }
+    .monogram:before{content:"";position:absolute;inset:7px;border:1px solid rgba(240,215,155,.62);border-radius:50%}
+    .monogram span{font:500 43px/1 "Cormorant Garamond",serif;color:var(--gold-light);letter-spacing:-3px}
+    .monogram small{position:absolute;bottom:18px;font-size:7px;letter-spacing:3px;color:var(--muted)}
+    .eyebrow{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-light);margin-bottom:13px}
+    h1{font:500 clamp(43px,10vw,66px)/.91 "Cormorant Garamond",serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--ivory)}
+    h1 span{display:block;color:var(--gold-light)}
+    .tagline{font:italic 23px "Cormorant Garamond",serif;color:var(--gold);margin-top:17px}
+    .rule{height:1px;width:70px;margin:25px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+    .rule:after{content:"✧";position:absolute;left:50%;top:50%;transform:translate(-50%,-53%);padding:0 9px;background:#12100d;color:var(--gold);font-size:15px}
+    .intro{font-size:10px;line-height:2.1;letter-spacing:1.7px;color:#d0c3ac;margin:0 auto 27px;max-width:350px}
+    .links{display:grid;gap:11px}
+    .link{
+      min-height:57px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;
+      border:1px solid rgba(201,164,94,.58);background:rgba(9,8,7,.55);
+      color:var(--ivory);text-decoration:none;transition:.3s ease;position:relative;overflow:hidden;
+    }
+    .link:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(201,164,94,.14),transparent);transform:translateX(-110%);transition:.65s}
+    .link:hover{border-color:var(--gold-light);background:rgba(201,164,94,.13);transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,164,94,.12)}
+    .link:hover:before{transform:translateX(110%)}
+    .left{display:flex;align-items:center;gap:14px;position:relative}
+    .symbol{width:22px;color:var(--gold-light);font-size:19px;text-align:center}
+    .label{text-align:left;font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase}
+    .sub{display:block;font-size:8px;letter-spacing:1.3px;color:#b9a98c;margin-top:4px}
+    .arrow{color:var(--gold);font-size:19px;position:relative}
+    .section-title{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);text-align:left;margin:18px 0 10px}
+    footer{margin-top:27px;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:#a99a7e}
+    footer b{color:var(--gold);font-weight:400}
+    @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slowZoom{from{transform:scale(1.03)}to{transform:scale(1.10)}}
+    @media(max-width:480px){main{padding:24px 14px}.panel{padding:35px 20px 27px}.monogram{width:94px;height:94px}.label{font-size:9px;letter-spacing:1.5px}.link{min-height:55px;padding:0 13px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="background"></div><div class="ornament a"></div><div class="ornament b"></div>
+  <main>
+    <section class="panel" aria-label="Caftan Mariyame">
+      <div class="monogram"><span>CM</span><small>CAFTAN</small></div>
+      <p class="eyebrow">Tradition · Élégance · Prestige</p>
+      <h1>Caftan <span>Mariyame</span></h1>
+      <p class="tagline">L'élégance royale à la marocaine</p>
+      <div class="rule"></div>
+      <p class="intro">Découvrez notre univers de caftans marocains, où le savoir-faire traditionnel rencontre le raffinement.</p>
+
+      <div class="links">
+        <a class="link" href="https://www.instagram.com/caftan_mariyame/" target="_blank" rel="noopener noreferrer">
+          <span class="left"><span class="symbol">◎</span><span class="label">Instagram<span class="sub">Notre univers & nouveautés</span></span></span><span class="arrow">↗</span>
+        </a>
+        <a class="link" href="https://www.tiktok.com/@caftanmariyame" target="_blank" rel="noopener noreferrer">
+          <span class="left"><span class="symbol">♪</span><span class="label">TikTok<span class="sub">Découvrez nos créations</span></span></span><span class="arrow">↗</span>
+        </a>
+        <a class="link" href="https://wa.me/212648960067?text=Bonjour%20Caftan%20Mariyame%2C%20je%20souhaite%20avoir%20plus%20d%27informations." target="_blank" rel="noopener noreferrer">
+          <span class="left"><span class="symbol">◉</span><span class="label">WhatsApp<span class="sub">Contact & renseignements</span></span></span><span class="arrow">↗</span>
+        </a>
+      </div>
+
+      <p class="section-title">Retrouvez-nous en boutique</p>
+      <div class="links">
+        <a class="link" href="https://maps.app.goo.gl/FdfafSrGdoZjpdydA?g_st=ac" target="_blank" rel="noopener noreferrer">
+          <span class="left"><span class="symbol">⌖</span><span class="label">Boutique Tanger<span class="sub">Voir l'itinéraire</span></span></span><span class="arrow">↗</span>
+        </a>
+        <a class="link" href="https://maps.app.goo.gl/aXPd4DtAAey89MXi6" target="_blank" rel="noopener noreferrer">
+          <span class="left"><span class="symbol">⌖</span><span class="label">Boutique Martil<span class="sub">Voir l'itinéraire</span></span></span><span class="arrow">↗</span>
+        </a>
+      </div>
+      <footer>Made with <b>✦</b> · Caftan Mariyame</footer>
+    </section>
+  </main>
+</body>
+</html>
